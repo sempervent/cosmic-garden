@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  cosmic-garden:
+    build: .
+    container_name: cosmic-garden-app
+    ports:
+      - "3847:3000"  # Unique port for the main application
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    volumes:
+      - ./src:/app/src:ro
+      - ./docs:/app/docs:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "healthcheck.js"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  docs:
+    image: squidfunk/mkdocs-material:latest
+    container_name: cosmic-garden-docs
+    ports:
+      - "3848:8000"  # Unique port for documentation
+    volumes:
+      - ./docs:/docs
+      - ./mkdocs.yml:/mkdocs.yml
+    command: ["serve", "--dev-addr=0.0.0.0:8000"]
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: cosmic-garden-redis
+    ports:
+      - "3849:6379"  # Unique port for Redis
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: cosmic-garden-postgres
+    ports:
+      - "3850:5432"  # Unique port for PostgreSQL
+    environment:
+      - POSTGRES_DB=cosmic_garden
+      - POSTGRES_USER=cosmic
+      - POSTGRES_PASSWORD=cosmic_secret_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+  postgres_data:

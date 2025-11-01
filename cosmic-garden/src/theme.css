@@ -1,0 +1,240 @@
+/* Cosmic Garden - CRT Retro-Futurist Theme */
+
+:root {
+  /* Neon Palette */
+  --violet-neon: #8B5CF6;
+  --acid-green: #10B981;
+  --white-glitch: #F3F4F6;
+  --void: #000000;
+  --crt-purple: #6D28D9;
+  --crt-green: #059669;
+  --neon-pink: #EC4899;
+  --neon-cyan: #06B6D4;
+  --neon-yellow: #F59E0B;
+  --neon-orange: #F97316;
+  
+  /* CRT Effects */
+  --scanline-opacity: 0.1;
+  --glow-intensity: 0.8;
+  --chromatic-aberration: 1px;
+  
+  /* Typography */
+  --font-mono: 'JetBrains Mono', 'Monaco', 'Consolas', monospace;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  
+  /* Spacing */
+  --grid-gap: 1rem;
+  --panel-padding: 1rem;
+  --border-radius: 0.375rem;
+  
+  /* Animation */
+  --transition-fast: 0.15s ease-out;
+  --transition-normal: 0.3s ease-out;
+  --transition-slow: 0.5s ease-out;
+}
+
+/* Global Styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--void);
+  color: var(--white-glitch);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  overflow: hidden;
+  user-select: none;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* CRT Scanline Effect */
+.crt-scanlines::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    transparent 50%,
+    rgba(139, 92, 246, var(--scanline-opacity)) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 1000;
+  animation: scanline 2s linear infinite;
+}
+
+/* Glitch Effect */
+.glitch {
+  animation: glitch 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes glitch {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(2px); }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Neon Glow Effects */
+.neon-glow {
+  filter: drop-shadow(0 0 5px currentColor);
+}
+
+.neon-glow-strong {
+  filter: drop-shadow(0 0 10px currentColor) drop-shadow(0 0 20px currentColor);
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-glow {
+  0% { 
+    filter: brightness(1) drop-shadow(0 0 5px currentColor);
+  }
+  100% { 
+    filter: brightness(1.2) drop-shadow(0 0 15px currentColor);
+  }
+}
+
+/* Panel Styles */
+.panel {
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid var(--violet-neon);
+  border-radius: var(--border-radius);
+  backdrop-filter: blur(4px);
+}
+
+.panel-header {
+  background: linear-gradient(90deg, var(--violet-neon), var(--crt-purple));
+  color: var(--void);
+  padding: 0.5rem 1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Button Styles */
+.btn {
+  background: transparent;
+  border: 1px solid var(--acid-green);
+  color: var(--acid-green);
+  padding: 0.5rem 1rem;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn:hover {
+  background: var(--acid-green);
+  color: var(--void);
+  box-shadow: 0 0 10px var(--acid-green);
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn-primary {
+  border-color: var(--violet-neon);
+  color: var(--violet-neon);
+}
+
+.btn-primary:hover {
+  background: var(--violet-neon);
+  color: var(--void);
+  box-shadow: 0 0 10px var(--violet-neon);
+}
+
+/* Input Styles */
+.input {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--crt-green);
+  color: var(--white-glitch);
+  padding: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  outline: none;
+  transition: all var(--transition-fast);
+}
+
+.input:focus {
+  border-color: var(--acid-green);
+  box-shadow: 0 0 5px var(--acid-green);
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--violet-neon);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--acid-green);
+}
+
+/* Utility Classes */
+.text-glow {
+  text-shadow: 0 0 5px currentColor;
+}
+
+.border-glow {
+  box-shadow: 0 0 5px currentColor;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.3s ease-out;
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.slide-in-right {
+  animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}

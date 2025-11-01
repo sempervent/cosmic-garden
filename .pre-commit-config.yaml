@@ -1,0 +1,63 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+      - id: check-merge-conflict
+      - id: check-json
+      - id: check-toml
+      - id: check-xml
+      - id: check-ast
+      - id: check-merge-conflict
+      - id: debug-statements
+      - id: name-tests-test
+        args: ['--pytest-test-first']
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.1.6
+    hooks:
+      - id: ruff
+        args: [--fix, --exit-non-zero-on-fix]
+      - id: ruff-format
+
+  - repo: https://github.com/astral-sh/ty
+    rev: v0.1.0
+    hooks:
+      - id: ty
+
+  - repo: https://github.com/pre-commit/mirrors-eslint
+    rev: v8.52.0
+    hooks:
+      - id: eslint
+        files: \.(js|jsx|ts|tsx)$
+        additional_dependencies:
+          - eslint@8.52.0
+          - eslint-config-prettier@9.0.0
+          - eslint-plugin-node@11.1.0
+
+  - repo: https://github.com/pre-commit/mirrors-prettier
+    rev: v3.0.3
+    hooks:
+      - id: prettier
+        files: \.(js|jsx|ts|tsx|json|css|scss|md|yaml|yml)$
+
+  - repo: local
+    hooks:
+      - id: npm-test
+        name: npm-test
+        entry: npm test
+        language: system
+        pass_filenames: false
+        always_run: true
+        files: \.(js|jsx|ts|tsx)$
+
+      - id: docker-build-check
+        name: docker-build-check
+        entry: docker-compose build --no-cache
+        language: system
+        pass_filenames: false
+        always_run: false
+        files: (Dockerfile|docker-compose\.yml|package\.json|requirements\.txt)$
